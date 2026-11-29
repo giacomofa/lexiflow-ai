@@ -1,0 +1,90 @@
+{
+  "_readme": "Gabarito da avaliação de perguntas e respostas (eval/run_qa_eval.py). Escrito a partir da leitura dos documentos e commitado ANTES da primeira execução. Cobre apenas os documentos sintéticos da NovaLex (os mesmos da calibração e da avaliação expandida), portanto mede comportamento e regressão, não generalização. Categorias: 'campo' (pergunta direta sobre um campo estruturado), 'trecho' (a resposta está no texto do documento), 'ausente' (a informação não está no documento; o correto é dizer isso) e 'ambigua' (usa uma palavra-chave de um assunto, mas pergunta outra coisa; exercita o roteamento por palavra-chave). Correção determinística, sem um LLM julgando outro: em 'expected_all', a resposta precisa conter ao menos uma alternativa de CADA grupo (sem diferenciar acentos e maiúsculas; '*' no fim aceita continuação da palavra); 'expect_not_found' exige que a resposta declare que a informação não existe ou não foi identificada e não comece com 'Sim'; 'forbidden' lista trechos que reprovam a resposta.",
+  "documents": [
+    {
+      "id": "contrato_ti_alphatech",
+      "file_path": "sample_docs/calibracao/contrato_teste_lexiflow.txt",
+      "questions": [
+        {"id": "ti_multa", "category": "campo", "question": "Existe multa?", "expected_all": [["20%", "20 por cento", "vinte por cento"]]},
+        {"id": "ti_vigencia", "category": "campo", "question": "Qual é a vigência?", "expected_all": [["31/12/2026", "31 de dezembro de 2026", "12 meses", "12 (doze) meses", "doze meses"]]},
+        {"id": "ti_partes", "category": "campo", "question": "Quem são as partes envolvidas?", "expected_all": [["NovaLex"], ["AlphaTech"]]},
+        {"id": "ti_dados", "category": "campo", "question": "O documento menciona dados pessoais?", "expected_all": [["sim", "menciona", "dados pessoais de clientes"]], "forbidden": ["não foi identificad*"]},
+        {"id": "ti_aviso", "category": "trecho", "question": "Com quantos dias de aviso prévio o contrato pode ser encerrado?", "expected_all": [["30 dias", "30 (trinta) dias", "trinta dias"]]},
+        {"id": "ti_foro", "category": "ausente", "question": "Qual é o foro eleito para resolver disputas?", "expect_not_found": true},
+        {"id": "ti_encerrar_antes", "category": "ambigua", "question": "As partes podem encerrar o contrato antes do prazo?", "expected_all": [["30 dias", "30 (trinta) dias", "trinta dias", "aviso prévio", "rescindido", "rescindir"]], "forbidden": ["não foi identificad*"]}
+      ]
+    },
+    {
+      "id": "contrato_orbit",
+      "file_path": "sample_docs/avaliacao_expandida/contrato_consultoria_analytics_orbit.txt",
+      "questions": [
+        {"id": "orbit_multa", "category": "campo", "question": "Há multa por rescisão antecipada?", "expect_not_found": true},
+        {"id": "orbit_rescisao", "category": "campo", "question": "Como funciona a rescisão?", "expected_all": [["15 dias", "15 (quinze) dias", "quinze dias"]]},
+        {"id": "orbit_vigencia", "category": "campo", "question": "Qual é a vigência do contrato?", "expected_all": [["31/10/2026", "31 de outubro de 2026", "6 meses", "6 (seis) meses", "seis meses"]]},
+        {"id": "orbit_entregas", "category": "trecho", "question": "Quais entregas a contratada precisa fazer?", "expected_all": [["diagnóstico"], ["dashboard*"]], "forbidden": ["não foi identificad*"]},
+        {"id": "orbit_valor", "category": "ausente", "question": "Qual é o valor mensal do contrato?", "expect_not_found": true},
+        {"id": "orbit_sem_multa", "category": "ambigua", "question": "Em quais condições posso sair do contrato sem multa?", "expected_all": [["15 dias", "15 (quinze) dias", "quinze dias", "aviso prévio", "entregas"]]}
+      ]
+    },
+    {
+      "id": "contrato_flexassist",
+      "file_path": "sample_docs/avaliacao_expandida/contrato_servicos_administrativos_flexassist.txt",
+      "questions": [
+        {"id": "flex_multa", "category": "campo", "question": "Existe cláusula de multa?", "expected_all": [["10%", "10 por cento", "dez por cento"]]},
+        {"id": "flex_sigilo", "category": "campo", "question": "Há obrigação de sigilo?", "expected_all": [["sim", "confidencialidade", "sigilo"]], "forbidden": ["não foi identificad*"]},
+        {"id": "flex_renovacao", "category": "trecho", "question": "O contrato se renova automaticamente?", "expected_all": [["automátic*", "igual período"]], "forbidden": ["não foi identificad*"]},
+        {"id": "flex_percentual", "category": "trecho", "question": "Qual é o percentual aplicado em caso de descumprimento grave?", "expected_all": [["10%", "10 por cento", "dez por cento"]]},
+        {"id": "flex_reajuste", "category": "ausente", "question": "Qual índice é usado para o reajuste de preços?", "expect_not_found": true},
+        {"id": "flex_aviso_renovacao", "category": "ambigua", "question": "Com que antecedência as partes precisam avisar para não renovar?", "expected_all": [["30 dias", "30 (trinta) dias", "trinta dias"]]},
+        {"id": "flex_protecao_dados", "category": "ambigua", "question": "Que cuidado a contratada deve ter com dados pessoais?", "expected_all": [["mínimo necessário", "mínimo", "políticas internas"]]}
+      ]
+    },
+    {
+      "id": "nda_inovadata",
+      "file_path": "sample_docs/avaliacao_expandida/nda_parceria_inovadata.txt",
+      "questions": [
+        {"id": "nda_vigencia", "category": "campo", "question": "Qual é a vigência do acordo?", "expected_all": [["24 meses", "24 (vinte e quatro) meses", "vinte e quatro meses"]]},
+        {"id": "nda_multa", "category": "campo", "question": "Existe multa?", "expect_not_found": true},
+        {"id": "nda_excecoes", "category": "trecho", "question": "Quais informações não são consideradas confidenciais?", "expected_all": [["domínio público", "públicas", "pública"]], "forbidden": ["não foi identificad*"]},
+        {"id": "nda_exclusividade", "category": "ausente", "question": "O acordo prevê exclusividade comercial entre as empresas?", "expect_not_found": true},
+        {"id": "nda_desistir", "category": "ambigua", "question": "Alguma das partes pode desistir das tratativas?", "expected_all": [["sim", "qualquer das partes", "qualquer tempo", "poderá encerrar", "podem encerrar", "pode encerrar"]], "forbidden": ["não foi identificad*"]}
+      ]
+    },
+    {
+      "id": "aditivo_alphatech",
+      "file_path": "sample_docs/avaliacao_expandida/aditivo_contrato_alphatech_prazo_multa.pdf",
+      "questions": [
+        {"id": "aditivo_prazo", "category": "trecho", "question": "Até quando o prazo foi prorrogado?", "expected_all": [["30/06/2027", "30 de junho de 2027"]]},
+        {"id": "aditivo_multa", "category": "campo", "question": "Qual é a multa prevista?", "expected_all": [["15%", "15 por cento", "quinze por cento"]]},
+        {"id": "aditivo_alteracoes", "category": "trecho", "question": "O que este aditivo altera?", "expected_all": [["vigência", "prazo"], ["multa"]], "forbidden": ["não foi identificad*"]},
+        {"id": "aditivo_valor", "category": "ausente", "question": "Qual é o novo valor do contrato?", "expect_not_found": true}
+      ]
+    },
+    {
+      "id": "politica_seguranca",
+      "file_path": "sample_docs/avaliacao_expandida/politica_seguranca_informacao_novalex.pdf",
+      "questions": [
+        {"id": "seg_senhas", "category": "trecho", "question": "É permitido compartilhar senhas?", "expected_all": [["proib*", "vedad*", "não é permitid*"]]},
+        {"id": "seg_incidentes", "category": "trecho", "question": "Para quem uma suspeita de vazamento deve ser reportada?", "expected_all": [["segurança da informação"]], "forbidden": ["não foi identificad*"]},
+        {"id": "seg_troca_senha", "category": "ausente", "question": "De quantos em quantos dias a senha precisa ser trocada?", "expect_not_found": true}
+      ]
+    },
+    {
+      "id": "politica_retencao",
+      "file_path": "sample_docs/avaliacao_expandida/politica_retencao_documental_novalex.pdf",
+      "questions": [
+        {"id": "ret_descarte", "category": "trecho", "question": "Como o descarte deve ser feito ao fim do prazo de retenção?", "expected_all": [["segur*"]], "forbidden": ["não foi identificad*"]},
+        {"id": "ret_anos", "category": "ausente", "question": "Por quantos anos os documentos financeiros devem ser guardados?", "expect_not_found": true}
+      ]
+    },
+    {
+      "id": "politica_protecao_dados",
+      "file_path": "sample_docs/calibracao/politica_teste_lexiflow.pdf",
+      "questions": [
+        {"id": "protecao_principios", "category": "trecho", "question": "Quais princípios orientam o tratamento das informações?", "expected_all": [["necessidade"], ["finalidade"], ["transparência"]]},
+        {"id": "protecao_multa", "category": "campo", "question": "Existe multa?", "expect_not_found": true},
+        {"id": "protecao_encarregado", "category": "ausente", "question": "Qual é o nome do encarregado pelo tratamento de dados?", "expect_not_found": true}
+      ]
+    }
+  ]
+}

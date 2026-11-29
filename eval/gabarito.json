@@ -126,6 +126,8 @@
       "file_path": "sample_docs/base_publica_ampliada/contrato_pf_ditec_2026.pdf",
       "basis": "real_publico",
       "source": "https://www.gov.br/pf/pt-br/assuntos/licitacoes/2026/diretoria-tecnico-cientifica-ditec/contratos/contrato-e-publicacao.pdf",
+      "download_url": "https://www.gov.br/pf/pt-br/assuntos/licitacoes/2026/diretoria-tecnico-cientifica-ditec/contratos/contrato-e-publicacao.pdf/@@download/file",
+      "sha256": "7fd924aea422dc8ede2b157ca0c96c1780ecfbce08c52d66537954bc5ac9fc24",
       "expected": { "document_type": "contrato_prestacao_servicos" },
       "notes": "Contrato administrativo real da Polícia Federal (DITEC), publicado no portal de licitações."
     },
@@ -134,6 +136,8 @@
       "file_path": "sample_docs/base_publica_ampliada/contrato_pf_acre_2025.pdf",
       "basis": "real_publico",
       "source": "https://www.gov.br/pf/pt-br/assuntos/licitacoes/2025/acre/contratos/inpdfviewer-3.pdf",
+      "download_url": "https://www.gov.br/pf/pt-br/assuntos/licitacoes/2025/acre/contratos/inpdfviewer-3.pdf/@@download/file",
+      "sha256": "357306123ef0e02a4a2e745ec2ecfc603638308fac40143175d1ede228f8587d",
       "expected": { "document_type": "fora_escopo" },
       "notes": "Corrigido após 1ª rodada: não é um contrato, é um extrato de termo aditivo/apostilamento publicado no Diário Oficial (página com vários atos administrativos, não um instrumento contratual único). O rótulo original ('contrato_prestacao_servicos') estava errado — erro de montagem do gabarito, não do classificador, identificado justamente por causa da divergência do modelo."
     },
@@ -142,6 +146,8 @@
       "file_path": "sample_docs/base_publica_ampliada/contrato_pf_saopaulo_2023.pdf",
       "basis": "real_publico",
       "source": "https://www.gov.br/pf/pt-br/assuntos/licitacoes/2023/sao-paulo/contratos/contrato_assinado-1.pdf",
+      "download_url": "https://www.gov.br/pf/pt-br/assuntos/licitacoes/2023/sao-paulo/contratos/contrato_assinado-1.pdf",
+      "sha256": "2161ac56dbba9ee98649b84abffaf8ef4bfede0a1ddda8806a7a58c0a74a2de8",
       "expected": { "document_type": "contrato_prestacao_servicos" },
       "notes": "Termo de contrato real da Superintendência Regional da Polícia Federal em São Paulo."
     },
@@ -150,6 +156,8 @@
       "file_path": "sample_docs/base_publica_ampliada/contrato_pf_pernambuco_2026.pdf",
       "basis": "real_publico",
       "source": "https://www.gov.br/pf/pt-br/assuntos/licitacoes/2026/pernambuco/contratos/sei_147178286_contrato.pdf",
+      "download_url": "https://www.gov.br/pf/pt-br/assuntos/licitacoes/2026/pernambuco/contratos/sei_147178286_contrato.pdf/@@download/file",
+      "sha256": "2bc54254ec4b332ede31a0d3a0dc829d4761eb5fb9f7898c0e5ee34f587e9911",
       "expected": { "document_type": "contrato_prestacao_servicos" },
       "notes": "Contrato real de distribuição/publicidade legal da Polícia Federal em Pernambuco."
     },
@@ -158,6 +166,8 @@
       "file_path": "sample_docs/base_publica_ampliada/contrato_pf_ditec_sei_2025.pdf",
       "basis": "real_publico",
       "source": "https://www.gov.br/pf/pt-br/assuntos/licitacoes/2026/diretoria-tecnico-cientifica-ditec/contratos/sei_08201-001851_2025_81.pdf",
+      "download_url": "https://www.gov.br/pf/pt-br/assuntos/licitacoes/2026/diretoria-tecnico-cientifica-ditec/contratos/sei_08201-001851_2025_81.pdf/@@download/file",
+      "sha256": "b4bbc64b10537224b6e8606f17420890b2b1f52503dd73fa02478f9889b8174f",
       "expected": { "document_type": "contrato_prestacao_servicos" },
       "notes": "Contrato administrativo real da Polícia Federal (DITEC), processo SEI."
     },
@@ -166,6 +176,8 @@
       "file_path": "sample_docs/base_publica_ampliada/contrato_pf_riodejaneiro_2023.pdf",
       "basis": "real_publico",
       "source": "https://www.gov.br/pf/pt-br/assuntos/licitacoes/2023/rio-de-janeiro/contratos/sei_30655035_contrato.pdf",
+      "download_url": "https://www.gov.br/pf/pt-br/assuntos/licitacoes/2023/rio-de-janeiro/contratos/sei_30655035_contrato.pdf/@@download/file",
+      "sha256": "4b0b57d08ae49600a292a1b865e0e49d7fba10eb39018ab0748aa2f1fe365ad9",
       "expected": { "document_type": "contrato_prestacao_servicos" },
       "notes": "Contrato administrativo real da Superintendência Regional da Polícia Federal no Rio de Janeiro."
     },
@@ -174,6 +186,8 @@
       "file_path": "sample_docs/base_publica_ampliada/contrato_pf_ceara_2026.pdf",
       "basis": "real_publico",
       "source": "https://www.gov.br/pf/pt-br/assuntos/licitacoes/2026/ceara/contratos/sei_144790815_contrato.pdf",
+      "download_url": "https://www.gov.br/pf/pt-br/assuntos/licitacoes/2026/ceara/contratos/sei_144790815_contrato.pdf/@@download/file",
+      "sha256": "0b436115a12396a85a471305f333e98b197256134a8dd6bcd2bd5eeba35a4c60",
       "expected": { "document_type": "aditivo_contratual" },
       "notes": "Corrigido após 1ª rodada: o próprio título do documento é 'PRIMEIRO TERMO ADITIVO AO CONTRATO 05/2025 - SR/PF/CE' — é um aditivo, não um contrato novo. O rótulo original estava errado — erro de montagem do gabarito, não do classificador."
     },
@@ -182,6 +196,8 @@
       "file_path": "sample_docs/base_publica_ampliada/contrato_mj_pregao2018.pdf",
       "basis": "real_publico",
       "source": "https://www.gov.br/mj/pt-br/acesso-a-informacao/licitacoes-e-contratos/licitacoes/ministerio-da-justica/pregao/2018/collective-nitf-content-9/AnexoRespostaContrato.pdf",
+      "download_url": "https://www.gov.br/mj/pt-br/acesso-a-informacao/licitacoes-e-contratos/licitacoes/ministerio-da-justica/pregao/2018/collective-nitf-content-9/AnexoRespostaContrato.pdf",
+      "sha256": "c283062be78f1669d7dc20e6966ecf777819c751055b516a80322a73a6a79dda",
       "expected": { "document_type": "contrato_prestacao_servicos" },
       "notes": "Contrato real entre duas empresas privadas (não é o governo como parte), anexado como comprovação de capacidade técnica num processo licitatório público do Ministério da Justiça. Bom caso de teste: contrato real, mas fora do padrão 'CONTRATANTE = órgão público' dos demais desta base."
     },
@@ -190,6 +206,8 @@
       "file_path": "sample_docs/base_publica_ampliada/aditivo_mec_05_2025.pdf",
       "basis": "real_publico",
       "source": "https://www.gov.br/mec/pt-br/media/licitacao/contratos/SEI23000.032846_202066.pdf",
+      "download_url": "https://www.gov.br/mec/pt-br/media/licitacao/contratos/SEI23000.032846_202066.pdf",
+      "sha256": "f44849bf369bd7ad84cc55466924574d6264277bf8c97b250fda95e724ffb548",
       "expected": { "document_type": "aditivo_contratual" },
       "notes": "Termo aditivo nº 05/2025 real do Ministério da Educação."
     },
@@ -198,6 +216,8 @@
       "file_path": "sample_docs/base_publica_ampliada/aditivo_niteroi_001_2025.pdf",
       "basis": "real_publico",
       "source": "https://seplag.niteroi.rj.gov.br/wp-content/uploads/2025/11/Termo-Aditivo-001-2025.pdf",
+      "download_url": "https://seplag.niteroi.rj.gov.br/wp-content/uploads/2025/11/Termo-Aditivo-001-2025.pdf",
+      "sha256": "d59dac28ab5c559d1932dd13988507863734c8479b8425608211fbb56f4cfe0c",
       "expected": { "document_type": "aditivo_contratual" },
       "notes": "Termo aditivo real de prorrogação de vigência, prefeitura de Niterói/RJ."
     },
@@ -206,6 +226,8 @@
       "file_path": "sample_docs/base_publica_ampliada/aditivo_pf_amazonas_3o.pdf",
       "basis": "real_publico",
       "source": "https://www.gov.br/pf/pt-br/assuntos/licitacoes/2020/amazonas/termos-aditivos/contrato-no-04-2018-sr-pf-am-3o-termo-aditivo/ar28_12_2020_141218.pdf",
+      "download_url": "https://www.gov.br/pf/pt-br/assuntos/licitacoes/2020/amazonas/termos-aditivos/contrato-no-04-2018-sr-pf-am-3o-termo-aditivo/ar28_12_2020_141218.pdf/@@download/file",
+      "sha256": "2bbe33f4d53c1f905c737a50366a5ba3702a00f8fc3037154c5f125b69960a75",
       "expected": { "document_type": "aditivo_contratual" },
       "notes": "3º termo aditivo real ao contrato nº 04/2018 da Polícia Federal no Amazonas."
     },
@@ -214,6 +236,8 @@
       "file_path": "sample_docs/base_publica_ampliada/aditivo_pf_sergipe_1o_2020.pdf",
       "basis": "real_publico",
       "source": "https://www.gov.br/pf/pt-br/assuntos/licitacoes/2020/sergipe/contratos-2020-1/contrato-no-01-2020-sr-pf-se/sei_pf-17332584-termo-aditivo.pdf",
+      "download_url": "https://www.gov.br/pf/pt-br/assuntos/licitacoes/2020/sergipe/contratos-2020-1/contrato-no-01-2020-sr-pf-se/sei_pf-17332584-termo-aditivo.pdf/@@download/file",
+      "sha256": "0e8f0ae159706f7c1dde9eb4ca1b807b3b2e4b3cb1cb631a3c892d6bb32fb9dd",
       "expected": { "document_type": "aditivo_contratual" },
       "notes": "Termo aditivo real (SEI) da Polícia Federal em Sergipe."
     },
@@ -222,6 +246,8 @@
       "file_path": "sample_docs/base_publica_ampliada/aditivo_pf_sergipe_2o_2020.pdf",
       "basis": "real_publico",
       "source": "https://www.gov.br/pf/pt-br/assuntos/licitacoes/2020/sergipe/contratos-2020-1/contrato-no-05-2020-sr-pf-se/sei_pf-23334076-termo.pdf",
+      "download_url": "https://www.gov.br/pf/pt-br/assuntos/licitacoes/2020/sergipe/contratos-2020-1/contrato-no-05-2020-sr-pf-se/sei_pf-23334076-termo.pdf/@@download/file",
+      "sha256": "47eb9a90835e923aff29c20a9ba1207472b98bdb7239c94d3ae190981fb1088f",
       "expected": { "document_type": "aditivo_contratual" },
       "notes": "Segundo termo aditivo real (SEI) da Polícia Federal em Sergipe."
     },
@@ -230,6 +256,8 @@
       "file_path": "sample_docs/base_publica_ampliada/politica_bn_posin_2022.pdf",
       "basis": "real_publico",
       "source": "https://www.gov.br/bn/pt-br/acesso-a-informacao-2/acoes-e-programas/governanca/Posin2022.pdf",
+      "download_url": "https://www.gov.br/bn/pt-br/acesso-a-informacao-2/acoes-e-programas/governanca/Posin2022.pdf",
+      "sha256": "21e1acfd0fbc2092a6c19a943ba8ee799dc1f47db36b3ff0377dfd2c4a5f24d4",
       "expected": { "document_type": "politica_interna" },
       "notes": "Política de Segurança da Informação (POSIN) real da Fundação Biblioteca Nacional."
     },
@@ -238,6 +266,8 @@
       "file_path": "sample_docs/base_publica_ampliada/politica_ciasc_seguranca_informacao.pdf",
       "basis": "real_publico",
       "source": "https://ciasc.sc.gov.br/wp-content/uploads/2023/01/Politica-de-Seguranca-da-Informacao-CIASC-v2.4-29.10.2020.pdf",
+      "download_url": "https://ciasc.sc.gov.br/wp-content/uploads/2023/01/Politica-de-Seguranca-da-Informacao-CIASC-v2.4-29.10.2020.pdf",
+      "sha256": "bee2990980a0581aa1f532555bbf70cf17fd42271638b5de9ba681b95b8bf6b2",
       "expected": { "document_type": "politica_interna" },
       "notes": "Política de Segurança da Informação real do CIASC (Santa Catarina)."
     },
@@ -246,6 +276,8 @@
       "file_path": "sample_docs/base_publica_ampliada/politica_coderp_seguranca_informacao.pdf",
       "basis": "real_publico",
       "source": "https://www.coderp.sp.gov.br/portal/pdf/coderp05202104.pdf",
+      "download_url": "https://www.coderp.sp.gov.br/portal/pdf/coderp05202104.pdf",
+      "sha256": "d22800b8a4656c56bdb61e61205c43e0045978dbd5914e6ceba7db635ac2dae4",
       "expected": { "document_type": "politica_interna" },
       "notes": "Política de Segurança da Informação real do CODERP (São Paulo)."
     },
@@ -254,6 +286,8 @@
       "file_path": "sample_docs/base_publica_ampliada/politica_suape_seguranca_informacao.pdf",
       "basis": "real_publico",
       "source": "https://www.lai.pe.gov.br/suape/wp-content/uploads/sites/21/2022/07/PSI-POLITICA-DE-SEGURANCA-DA-INFORMACAO-SUAPE-2020-1.pdf",
+      "download_url": "https://www.lai.pe.gov.br/suape/wp-content/uploads/sites/21/2022/07/PSI-POLITICA-DE-SEGURANCA-DA-INFORMACAO-SUAPE-2020-1.pdf",
+      "sha256": "1b58c4a5bc2d1cbbdb6ac80cd03abe0e0dc44822314a358ae609307d9e20c101",
       "expected": { "document_type": "politica_interna" },
       "notes": "Política de Segurança da Informação real do Porto de Suape (Pernambuco)."
     },
@@ -262,6 +296,8 @@
       "file_path": "sample_docs/base_publica_ampliada/politica_bnb_compliance.pdf",
       "basis": "real_publico",
       "source": "https://bnb.gov.br/documents/45843/505531/Pol%C3%ADtica+de+Controles+Internos+e+Compliance.pdf",
+      "download_url": "https://bnb.gov.br/documents/45843/505531/Pol%C3%ADtica+de+Controles+Internos+e+Compliance.pdf/009f991c-f5dd-40a2-e949-3c812ac4a72c?version=1.0",
+      "sha256": "072353dcda5d256d5b0d344075c2b9bfb60624ec83be31307d270874ce6ca1ed",
       "expected": { "document_type": "politica_interna" },
       "notes": "Política de Controles Internos e Compliance real do Banco do Nordeste do Brasil (BNB)."
     },
@@ -270,6 +306,8 @@
       "file_path": "sample_docs/base_publica_ampliada/politica_iti_integridade.pdf",
       "basis": "real_publico",
       "source": "https://www.gov.br/iti/pt-br/acesso-a-informacao/institucional/Programa_de_Integridade_e_Compliance___Assinado_1.pdf",
+      "download_url": "https://www.gov.br/iti/pt-br/acesso-a-informacao/institucional/Programa_de_Integridade_e_Compliance___Assinado_1.pdf",
+      "sha256": "91c6be3952bba14c3a6dc8638de144dcbb9202cbf5780daca931f1d2f125fab5",
       "expected": { "document_type": "politica_interna" },
       "notes": "Programa de Integridade e Compliance real do ITI (Instituto Nacional de Tecnologia da Informação)."
     },
@@ -278,6 +316,8 @@
       "file_path": "sample_docs/base_publica_ampliada/ata_franciscobeltrao_concidade.pdf",
       "basis": "real_publico",
       "source": "https://franciscobeltrao.pr.gov.br/uploads/_old_files/2026/04/ATA-70-1.pdf",
+      "download_url": "https://franciscobeltrao.pr.gov.br/uploads/_old_files/2026/04/ATA-70-1.pdf",
+      "sha256": "0adbf69463eab43016145ca15ce7712a9bae8e7682d1db76c5d2f239179be2de",
       "expected": { "document_type": "fora_escopo" },
       "notes": "Ata real de reunião do Conselho da Cidade (Concidade) de Francisco Beltrão/PR."
     },
@@ -286,6 +326,8 @@
       "file_path": "sample_docs/base_publica_ampliada/ata_ribeiraopreto_combea.pdf",
       "basis": "real_publico",
       "source": "https://www.ribeiraopreto.sp.gov.br/portal/pdf/combea38202306.pdf",
+      "download_url": "https://www.ribeiraopreto.sp.gov.br/portal/pdf/combea38202306.pdf",
+      "sha256": "2710b996db83f2230d85ac8b9cc6c5cc6076a9e44f6fb0f43cbfb68a69b3069d",
       "expected": { "document_type": "fora_escopo" },
       "notes": "Ata real de reunião do Conselho Municipal do Bem Estar Animal (COMBEA) de Ribeirão Preto/SP."
     },
@@ -294,6 +336,8 @@
       "file_path": "sample_docs/base_publica_ampliada/ata_uberaba_conselho.pdf",
       "basis": "real_publico",
       "source": "http://www.uberaba.mg.gov.br/portal/acervo/ipserv/arquivos/Ata%20Reuniao%20Conselho%20Administrativo%2013_8_10.pdf",
+      "download_url": "http://www.uberaba.mg.gov.br/portal/acervo/ipserv/arquivos/Ata%20Reuniao%20Conselho%20Administrativo%2013_8_10.pdf",
+      "sha256": "ee44fe71bda02d2f9a7f80295a2beafe4f1cc2e05f0273cdbc920577151e955a",
       "expected": { "document_type": "fora_escopo" },
       "notes": "Ata real de reunião do conselho administrativo do IPSERV (Uberaba/MG)."
     },
@@ -302,6 +346,8 @@
       "file_path": "sample_docs/base_publica_ampliada/edital_jati_ce.pdf",
       "basis": "real_publico",
       "source": "https://jati.ce.gov.br/wp-content/uploads/2021/04/Edital-Pregao-Eletronico-No-20213103005.pdf",
+      "download_url": "https://jati.ce.gov.br/wp-content/uploads/2021/04/Edital-Pregao-Eletronico-No-20213103005.pdf",
+      "sha256": "7e9638731ff8c3d211af152ef513aa8c72696a426fab5ecf1dd878228ff6a1d7",
       "expected": { "document_type": "fora_escopo" },
       "notes": "Edital real de pregão eletrônico (Jati/CE) — caso difícil intencional: estruturalmente parecido com contrato (partes, objeto), mas é um edital de licitação, não um contrato firmado nem um dos 4 tipos suportados."
     },
@@ -310,6 +356,8 @@
       "file_path": "sample_docs/base_publica_ampliada/edital_codata_pb.pdf",
       "basis": "real_publico",
       "source": "https://codata.pb.gov.br/institucional/editais-concursos/editalpe001-2025.pdf",
+      "download_url": "https://codata.pb.gov.br/institucional/editais-concursos/editalpe001-2025.pdf",
+      "sha256": "2c9c1bc080403d782f641bd08d0b46b22017bfd7473af4e2ae0f7ba190a39dd3",
       "expected": { "document_type": "fora_escopo" },
       "notes": "Edital real de pregão eletrônico (CODATA/PB). Caso ambíguo por natureza: o PDF do edital traz embutido, como Anexo II, uma 'Minuta de Contrato' completa — ou seja, o mesmo arquivo mistura um edital de licitação com um contrato-modelo. O LLM classificou como contrato_prestacao_servicos, o que é defensável dado que boa parte do conteúdo é de fato uma minuta contratual; o gabarito manteve fora_escopo por ser a natureza predominante/primária do documento (um edital, não um contrato assinado). Mantido como FAIL intencional para documentar essa ambiguidade, não como erro de classificação a corrigir."
     }

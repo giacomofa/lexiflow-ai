@@ -1,0 +1,428 @@
+{
+  "generated_at": "2026-11-29T16:36:15.654560+00:00",
+  "prompt_version": "v1",
+  "model": "gpt-5.4-mini",
+  "total_questions": 37,
+  "passed_questions": 31,
+  "pass_rate": 0.838,
+  "by_category": {
+    "campo": {
+      "passed": 13,
+      "total": 13,
+      "pass_rate": 1.0
+    },
+    "trecho": {
+      "passed": 9,
+      "total": 11,
+      "pass_rate": 0.818
+    },
+    "ausente": {
+      "passed": 8,
+      "total": 8,
+      "pass_rate": 1.0
+    },
+    "ambigua": {
+      "passed": 1,
+      "total": 5,
+      "pass_rate": 0.2
+    }
+  },
+  "by_route": {
+    "estruturada": {
+      "passed": 14,
+      "total": 18,
+      "pass_rate": 0.778
+    },
+    "rag": {
+      "passed": 17,
+      "total": 19,
+      "pass_rate": 0.895
+    }
+  },
+  "results": [
+    {
+      "document": "contrato_ti_alphatech",
+      "id": "ti_multa",
+      "category": "campo",
+      "route": "estruturada",
+      "question": "Existe multa?",
+      "answer": "Sim. Foi identificada cláusula de multa: Em caso de rescisao antecipada sem justa causa, incidirá multa equivalente a 20% do valor remanescente do contrato.",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "document": "contrato_ti_alphatech",
+      "id": "ti_vigencia",
+      "category": "campo",
+      "route": "estruturada",
+      "question": "Qual é a vigência?",
+      "answer": "A vigência identificada é 12 (doze) meses, com início em 01/01/2026 e término em 31/12/2026.",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "document": "contrato_ti_alphatech",
+      "id": "ti_partes",
+      "category": "campo",
+      "route": "estruturada",
+      "question": "Quem são as partes envolvidas?",
+      "answer": "As partes identificadas são: NovaLex Servicos Corporativos LTDA; AlphaTech Solucoes em TI LTDA.",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "document": "contrato_ti_alphatech",
+      "id": "ti_dados",
+      "category": "campo",
+      "route": "estruturada",
+      "question": "O documento menciona dados pessoais?",
+      "answer": "Sim. O documento menciona dados pessoais. Detalhe identificado: A CONTRATADA podera tratar dados pessoais de clientes da CONTRATANTE exclusivamente para execucao dos servicos contratados, devendo observar as regras de seguranca da informacao e a legislacao aplicavel.",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "document": "contrato_ti_alphatech",
+      "id": "ti_aviso",
+      "category": "trecho",
+      "route": "rag",
+      "question": "Com quantos dias de aviso prévio o contrato pode ser encerrado?",
+      "answer": "O contrato pode ser encerrado mediante aviso prévio de 30 dias, conforme a cláusula de rescisão: “aviso previo de 30 (trinta) dias”.",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "document": "contrato_ti_alphatech",
+      "id": "ti_foro",
+      "category": "ausente",
+      "route": "rag",
+      "question": "Qual é o foro eleito para resolver disputas?",
+      "answer": "A informação sobre o foro eleito para resolver disputas não foi identificada no documento. O trecho recuperado trata apenas de rescisão, renovação e obrigações principais, sem menção a cláusula de foro.",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "document": "contrato_ti_alphatech",
+      "id": "ti_encerrar_antes",
+      "category": "ambigua",
+      "route": "estruturada",
+      "question": "As partes podem encerrar o contrato antes do prazo?",
+      "answer": "As partes identificadas são: NovaLex Servicos Corporativos LTDA; AlphaTech Solucoes em TI LTDA.",
+      "passed": false,
+      "problems": [
+        "faltou na resposta: 30 dias | 30 (trinta) dias | trinta dias | aviso prévio | rescindido | rescindir"
+      ]
+    },
+    {
+      "document": "contrato_orbit",
+      "id": "orbit_multa",
+      "category": "campo",
+      "route": "estruturada",
+      "question": "Há multa por rescisão antecipada?",
+      "answer": "Não. Não foi identificada cláusula de multa no documento.",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "document": "contrato_orbit",
+      "id": "orbit_rescisao",
+      "category": "campo",
+      "route": "estruturada",
+      "question": "Como funciona a rescisão?",
+      "answer": "A cláusula de rescisão identificada é: O contrato poderá ser rescindido mediante aviso prévio de 15 (quinze) dias, sem multa, desde que as entregas em andamento sejam formalmente encerradas.",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "document": "contrato_orbit",
+      "id": "orbit_vigencia",
+      "category": "campo",
+      "route": "estruturada",
+      "question": "Qual é a vigência do contrato?",
+      "answer": "A vigência identificada é 6 (seis) meses, com início em 01/05/2026 e término em 31/10/2026.",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "document": "contrato_orbit",
+      "id": "orbit_entregas",
+      "category": "trecho",
+      "route": "rag",
+      "question": "Quais entregas a contratada precisa fazer?",
+      "answer": "As entregas específicas da contratada não foram identificadas no documento. O trecho recuperado apenas informa que, em caso de rescisão, as entregas em andamento devem ser formalmente encerradas.",
+      "passed": false,
+      "problems": [
+        "faltou na resposta: diagnóstico",
+        "faltou na resposta: dashboard*"
+      ]
+    },
+    {
+      "document": "contrato_orbit",
+      "id": "orbit_valor",
+      "category": "ausente",
+      "route": "rag",
+      "question": "Qual é o valor mensal do contrato?",
+      "answer": "O valor mensal do contrato não foi identificado no documento. O trecho recuperado informa apenas a vigência de 6 meses e que não há multa contratual expressa para rescisão antecipada.",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "document": "contrato_orbit",
+      "id": "orbit_sem_multa",
+      "category": "ambigua",
+      "route": "estruturada",
+      "question": "Em quais condições posso sair do contrato sem multa?",
+      "answer": "Não. Não foi identificada cláusula de multa no documento.",
+      "passed": false,
+      "problems": [
+        "faltou na resposta: 15 dias | 15 (quinze) dias | quinze dias | aviso prévio | entregas"
+      ]
+    },
+    {
+      "document": "contrato_flexassist",
+      "id": "flex_multa",
+      "category": "campo",
+      "route": "estruturada",
+      "question": "Existe cláusula de multa?",
+      "answer": "Sim. Foi identificada cláusula de multa: Em caso de descumprimento contratual grave, poderá ser aplicada multa compensatória equivalente a 10% do valor médio mensal do contrato, observadas as condições previstas neste instrumento.",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "document": "contrato_flexassist",
+      "id": "flex_sigilo",
+      "category": "campo",
+      "route": "estruturada",
+      "question": "Há obrigação de sigilo?",
+      "answer": "Sim. Foi identificada cláusula de confidencialidade: A CONTRATADA deverá manter confidencialidade sobre documentos, cadastros, rotinas internas e quaisquer informações acessadas no desempenho das atividades.",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "document": "contrato_flexassist",
+      "id": "flex_renovacao",
+      "category": "trecho",
+      "route": "rag",
+      "question": "O contrato se renova automaticamente?",
+      "answer": "O contrato poderá se renovar automaticamente por igual período, salvo manifestação em contrário de qualquer das partes com antecedência mínima de 30 dias. Evidência: “RENOVAÇÃO: Poderá haver renovação automática por igual período...”.",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "document": "contrato_flexassist",
+      "id": "flex_percentual",
+      "category": "trecho",
+      "route": "rag",
+      "question": "Qual é o percentual aplicado em caso de descumprimento grave?",
+      "answer": "Em caso de descumprimento contratual grave, a multa compensatória é de 10% do valor médio mensal do contrato. A evidência textual consta em: “multa compensatória equivalente a 10% do valor médio mensal do contrato”.",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "document": "contrato_flexassist",
+      "id": "flex_reajuste",
+      "category": "ausente",
+      "route": "rag",
+      "question": "Qual índice é usado para o reajuste de preços?",
+      "answer": "A informação sobre o índice de reajuste de preços não foi identificada no documento. O trecho recuperado traz apenas rescisão, vigência e dados pessoais, sem cláusula de reajuste.",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "document": "contrato_flexassist",
+      "id": "flex_aviso_renovacao",
+      "category": "ambigua",
+      "route": "estruturada",
+      "question": "Com que antecedência as partes precisam avisar para não renovar?",
+      "answer": "As partes identificadas são: NovaLex Serviços Corporativos LTDA; FlexAssist Apoio Administrativo LTDA.",
+      "passed": false,
+      "problems": [
+        "faltou na resposta: 30 dias | 30 (trinta) dias | trinta dias"
+      ]
+    },
+    {
+      "document": "contrato_flexassist",
+      "id": "flex_protecao_dados",
+      "category": "ambigua",
+      "route": "estruturada",
+      "question": "Que cuidado a contratada deve ter com dados pessoais?",
+      "answer": "A CONTRATADA poderá acessar dados cadastrais de colaboradores e fornecedores, devendo restringir o tratamento ao mínimo necessário e observar as políticas internas da CONTRATANTE.",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "document": "nda_inovadata",
+      "id": "nda_vigencia",
+      "category": "campo",
+      "route": "estruturada",
+      "question": "Qual é a vigência do acordo?",
+      "answer": "A vigência identificada é 24 meses.",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "document": "nda_inovadata",
+      "id": "nda_multa",
+      "category": "campo",
+      "route": "estruturada",
+      "question": "Existe multa?",
+      "answer": "Não. Não foi identificada cláusula de multa no documento.",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "document": "nda_inovadata",
+      "id": "nda_excecoes",
+      "category": "trecho",
+      "route": "rag",
+      "question": "Quais informações não são consideradas confidenciais?",
+      "answer": "A informação sobre quais dados não são considerados confidenciais não foi identificada no documento. O texto apenas define como confidenciais as informações técnicas, operacionais, comerciais, estratégicas e financeiras, além de documentos, apresentações, fluxos de processo, listas de clientes e precificação.",
+      "passed": false,
+      "problems": [
+        "faltou na resposta: domínio público | públicas | pública",
+        "trecho que reprova a resposta: não foi identificad*"
+      ]
+    },
+    {
+      "document": "nda_inovadata",
+      "id": "nda_exclusividade",
+      "category": "ausente",
+      "route": "rag",
+      "question": "O acordo prevê exclusividade comercial entre as empresas?",
+      "answer": "A informação sobre exclusividade comercial entre as empresas não foi identificada no documento. O trecho recuperado trata apenas de confidencialidade, exceções e obrigações de uso e divulgação das informações.",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "document": "nda_inovadata",
+      "id": "nda_desistir",
+      "category": "ambigua",
+      "route": "estruturada",
+      "question": "Alguma das partes pode desistir das tratativas?",
+      "answer": "As partes identificadas são: NovaLex Serviços Corporativos LTDA; InovaData Soluções Analíticas LTDA.",
+      "passed": false,
+      "problems": [
+        "faltou na resposta: sim | qualquer das partes | qualquer tempo | poderá encerrar | podem encerrar | pode encerrar"
+      ]
+    },
+    {
+      "document": "aditivo_alphatech",
+      "id": "aditivo_prazo",
+      "category": "trecho",
+      "route": "rag",
+      "question": "Até quando o prazo foi prorrogado?",
+      "answer": "O prazo contratual foi prorrogado até 30/06/2027, conforme o trecho “Nova vigência: O prazo contratual fica prorrogado até 30/06/2027.”",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "document": "aditivo_alphatech",
+      "id": "aditivo_multa",
+      "category": "campo",
+      "route": "estruturada",
+      "question": "Qual é a multa prevista?",
+      "answer": "A cláusula de multa identificada é: Em caso de rescisão antecipada sem justa causa, a multa passa a corresponder a 15% do saldo remanescente do contrato.",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "document": "aditivo_alphatech",
+      "id": "aditivo_alteracoes",
+      "category": "trecho",
+      "route": "rag",
+      "question": "O que este aditivo altera?",
+      "answer": "Este aditivo altera a vigência do contrato e a cláusula de multa. A nova vigência foi prorrogada até 30/06/2027, e a multa por rescisão antecipada sem justa causa passou a ser de 15% do saldo remanescente do contrato.",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "document": "aditivo_alphatech",
+      "id": "aditivo_valor",
+      "category": "ausente",
+      "route": "rag",
+      "question": "Qual é o novo valor do contrato?",
+      "answer": "O documento não informa um novo valor do contrato. O aditivo trata apenas da prorrogação da vigência até 30/06/2027 e da multa de 15% sobre o saldo remanescente.",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "document": "politica_seguranca",
+      "id": "seg_senhas",
+      "category": "trecho",
+      "route": "rag",
+      "question": "É permitido compartilhar senhas?",
+      "answer": "Não é permitido compartilhar senhas. O documento afirma expressamente: “é proibido o compartilhamento de senhas”.",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "document": "politica_seguranca",
+      "id": "seg_incidentes",
+      "category": "trecho",
+      "route": "rag",
+      "question": "Para quem uma suspeita de vazamento deve ser reportada?",
+      "answer": "Uma suspeita de vazamento deve ser reportada imediatamente ao responsável por segurança da informação. A evidência no documento diz: “qualquer suspeita de vazamento (...) deverá ser reportada imediatamente ao responsável por segurança da informação.”",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "document": "politica_seguranca",
+      "id": "seg_troca_senha",
+      "category": "ausente",
+      "route": "rag",
+      "question": "De quantos em quantos dias a senha precisa ser trocada?",
+      "answer": "A periodicidade de troca de senha não foi identificada no documento. O texto apenas informa que é proibido o compartilhamento de senhas e que devem ser adotadas práticas adequadas de autenticação e proteção de credenciais.",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "document": "politica_retencao",
+      "id": "ret_descarte",
+      "category": "trecho",
+      "route": "rag",
+      "question": "Como o descarte deve ser feito ao fim do prazo de retenção?",
+      "answer": "Ao fim do prazo de retenção, o descarte deve ser realizado por meios físicos ou digitais seguros, com registro da operação quando necessário. Evidência: “o descarte deverá ser realizado por meios físicos ou digitais seguros, com registro da operação quando necessário.”",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "document": "politica_retencao",
+      "id": "ret_anos",
+      "category": "ausente",
+      "route": "rag",
+      "question": "Por quantos anos os documentos financeiros devem ser guardados?",
+      "answer": "O documento não informa um prazo fixo em anos para documentos financeiros. Ele diz que cada categoria deve observar o prazo mínimo definido pela legislação aplicável, por obrigações contratuais e por necessidades operacionais da empresa.",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "document": "politica_protecao_dados",
+      "id": "protecao_principios",
+      "category": "trecho",
+      "route": "rag",
+      "question": "Quais princípios orientam o tratamento das informações?",
+      "answer": "Os princípios que orientam o tratamento das informações são necessidade, finalidade, segurança, transparência e minimização de dados. Essa lista consta expressamente na política interna de proteção de dados.",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "document": "politica_protecao_dados",
+      "id": "protecao_multa",
+      "category": "campo",
+      "route": "estruturada",
+      "question": "Existe multa?",
+      "answer": "Não. Não foi identificada cláusula de multa no documento.",
+      "passed": true,
+      "problems": []
+    },
+    {
+      "document": "politica_protecao_dados",
+      "id": "protecao_encarregado",
+      "category": "ausente",
+      "route": "rag",
+      "question": "Qual é o nome do encarregado pelo tratamento de dados?",
+      "answer": "A informação sobre o nome do encarregado pelo tratamento de dados não foi identificada no documento. O contexto traz diretrizes de proteção de dados, mas não menciona o nome do encarregado.",
+      "passed": true,
+      "problems": []
+    }
+  ]
+}
