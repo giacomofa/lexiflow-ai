@@ -7,6 +7,10 @@ compara o resultado com o gabarito estruturado em eval/gabarito.json.
 
 Requer OPENAI_API_KEY configurada (faz chamadas reais à API da OpenAI).
 
+Os PDFs da base 'real_publico' não são versionados; para baixá-los antes,
+rode `python -m eval.download_base_publica`. Casos sem arquivo ficam fora da
+rodada e são listados no relatório.
+
 Uso:
     python -m eval.run_eval
 """
@@ -42,11 +46,20 @@ RESULTS_DIR = Path(__file__).resolve().parent / "results"
 # `case["expected"]`, sem quebrar os casos que já têm gabarito completo.
 _ALL_FIELDS = ("document_type", "personal_data_mentions", "has_penalty_clause", "has_confidentiality_clause")
 
+_REAL_BASIS = "real_publico"
+
 
 def load_gabarito() -> list[dict]:
     with open(GABARITO_PATH, encoding="utf-8") as f:
         data = json.load(f)
     return data["cases"]
+
+
+def split_by_availability(cases: list[dict], root: Path = PROJECT_ROOT) -> tuple[list[dict], list[dict]]:
+    """Separa os casos cujo arquivo está no disco dos que não estão."""
+    available = [case for case in cases if (root / case["file_path"]).exists()]
+    missing = [case for case in cases if not (root / case["file_path"]).exists()]
+    return available, missing
 
 
 def load_case_text(file_path: str) -> str:
@@ -75,17 +88,24 @@ def evaluate_case(case: dict) -> dict:
     field_matches = {field: actual[field] == expected[field] for field in expected}
     passed = all(field_matches.values())
 
-    return {
+    case_report = {
         "id": case["id"],
         "file_path": file_path,
         "passed": passed,
         "expected": expected,
         "actual": actual,
         "field_matches": field_matches,
-        "alerts": result.get("alerts", []),
         "needs_review": result.get("needs_review"),
-        "summary": result.get("summary"),
     }
+
+    # O relatório é versionado em um repositório público. Texto livre gerado
+    # sobre um documento real pode repetir nomes e outros dados pessoais, então
+    # só entra no relatório para os documentos sintéticos.
+    if case.get("basis") != _REAL_BASIS:
+        case_report["alerts"] = result.get("alerts", [])
+        case_report["summary"] = result.get("summary")
+
+    return case_report
 
 
 def run() -> dict:
@@ -96,7 +116,12 @@ def run() -> dict:
         )
         sys.exit(1)
 
-    cases = load_gabarito()
+    cases, missing_cases = split_by_availability(load_gabarito())
+    if missing_cases:
+        print(
+            f"AVISO: {len(missing_cases)} caso(s) ficam fora desta rodada porque o arquivo não está no disco. "
+            "Para baixar a base pública: python -m eval.download_base_publica\n"
+        )
     case_results = []
 
     for case in cases:
@@ -108,7 +133,7 @@ def run() -> dict:
                 "id": case["id"],
                 "file_path": case["file_path"],
                 "passed": False,
-                "error": str(e),
+                "error": type(e).__name__ if case.get("basis") == _REAL_BASIS else str(e),
             })
 
     total = len(case_results)
@@ -131,6 +156,7 @@ def run() -> dict:
         "passed_cases": passed,
         "pass_rate": round(passed / total, 3) if total else None,
         "field_accuracy": field_accuracy,
+        "skipped_cases": [case["id"] for case in missing_cases],
         "cases": case_results,
     }
 
@@ -143,6 +169,8 @@ def run() -> dict:
     print()
     print(f"Prompt version: {ANALYSIS_PROMPT_VERSION} | Modelo: {MODEL_NAME}")
     print(f"Resultado: {passed}/{total} casos aprovados ({report['pass_rate']:.1%})")
+    if missing_cases:
+        print(f"  ({len(missing_cases)} caso(s) fora da rodada por falta do arquivo)")
     for field, accuracy in field_accuracy.items():
         print(f"  - acurácia de '{field}': {accuracy:.1%}" if accuracy is not None else f"  - '{field}': sem dados")
     print()

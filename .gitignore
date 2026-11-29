@@ -5,3 +5,7 @@ data/chroma_db/
 data/*.db
 data/.encryption_key
 *.pyc
+
+# Documentos públicos reais usados na avaliação: alguns contêm dados pessoais.
+# Baixe com `python -m eval.download_base_publica`; não versionar.
+sample_docs/base_publica_ampliada/*.pdf
