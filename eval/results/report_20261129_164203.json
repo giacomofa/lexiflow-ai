@@ -1,0 +1,693 @@
+{
+  "generated_at": "2026-11-29T16:42:03.387544+00:00",
+  "prompt_version": "v1",
+  "model": "gpt-5.4-mini",
+  "total_cases": 34,
+  "passed_cases": 30,
+  "pass_rate": 0.882,
+  "field_accuracy": {
+    "document_type": 0.971,
+    "personal_data_mentions": 0.9,
+    "has_penalty_clause": 1.0,
+    "has_confidentiality_clause": 0.8
+  },
+  "skipped_cases": [],
+  "cases": [
+    {
+      "id": "calibracao_contrato_alphatech",
+      "file_path": "sample_docs/calibracao/contrato_teste_lexiflow.txt",
+      "passed": true,
+      "expected": {
+        "document_type": "contrato_prestacao_servicos",
+        "personal_data_mentions": true,
+        "has_penalty_clause": true,
+        "has_confidentiality_clause": true
+      },
+      "actual": {
+        "document_type": "contrato_prestacao_servicos",
+        "personal_data_mentions": true,
+        "has_penalty_clause": true,
+        "has_confidentiality_clause": true
+      },
+      "field_matches": {
+        "document_type": true,
+        "personal_data_mentions": true,
+        "has_penalty_clause": true,
+        "has_confidentiality_clause": true
+      },
+      "needs_review": false,
+      "alerts": [
+        "Ha multa de 20% do valor remanescente em caso de rescisao antecipada sem justa causa.",
+        "A CONTRATADA pode tratar dados pessoais de clientes da CONTRATANTE, exigindo observancia da legislacao aplicavel e seguranca da informacao.",
+        "Documento menciona tratamento de dados pessoais.",
+        "Documento contém cláusula de multa contratual.",
+        "Documento contém cláusula de confidencialidade."
+      ],
+      "summary": "Contrato de prestação de serviços de TI entre NovaLex Servicos Corporativos LTDA e AlphaTech Solucoes em TI LTDA. O objeto é monitoramento de infraestrutura, suporte técnico e manutenção preventiva. A vigência é de 12 meses, de 01/01/2026 a 31/12/2026. Há previsão de renovação por acordo expresso, rescisão com aviso prévio de 30 dias e multa por rescisão antecipada sem justa causa."
+    },
+    {
+      "id": "calibracao_politica_protecao_dados",
+      "file_path": "sample_docs/calibracao/politica_teste_lexiflow.pdf",
+      "passed": true,
+      "expected": {
+        "document_type": "politica_interna",
+        "personal_data_mentions": true,
+        "has_penalty_clause": false,
+        "has_confidentiality_clause": false
+      },
+      "actual": {
+        "document_type": "politica_interna",
+        "personal_data_mentions": true,
+        "has_penalty_clause": false,
+        "has_confidentiality_clause": false
+      },
+      "field_matches": {
+        "document_type": true,
+        "personal_data_mentions": true,
+        "has_penalty_clause": true,
+        "has_confidentiality_clause": true
+      },
+      "needs_review": true,
+      "alerts": [
+        "Há tratamento de dados pessoais e sensíveis, exigindo controles adicionais.",
+        "Incidentes de vazamento, acesso indevido ou perda de dados devem ser comunicados imediatamente.",
+        "Documento menciona tratamento de dados pessoais.",
+        "1 campo com confiança baixa (personal_data_details) — recomenda-se revisão manual."
+      ],
+      "summary": "Política interna de proteção de dados da NovaLex Serviços Corporativos. Estabelece diretrizes para coleta, acesso, uso, armazenamento e descarte de dados pessoais. Define princípios, responsabilidades dos colaboradores, controles para dados sensíveis e regras de retenção e descarte seguro. Prevê comunicação imediata de incidentes de segurança ao responsável pela informação."
+    },
+    {
+      "id": "avaliacao_nda_inovadata",
+      "file_path": "sample_docs/avaliacao_expandida/nda_parceria_inovadata.txt",
+      "passed": true,
+      "expected": {
+        "document_type": "nda",
+        "personal_data_mentions": true,
+        "has_penalty_clause": false,
+        "has_confidentiality_clause": true
+      },
+      "actual": {
+        "document_type": "nda",
+        "personal_data_mentions": true,
+        "has_penalty_clause": false,
+        "has_confidentiality_clause": true
+      },
+      "field_matches": {
+        "document_type": true,
+        "personal_data_mentions": true,
+        "has_penalty_clause": true,
+        "has_confidentiality_clause": true
+      },
+      "needs_review": true,
+      "alerts": [
+        "O documento menciona compartilhamento eventual de dados pessoais, mas não detalha bases legais, papéis de tratamento ou medidas específicas de conformidade.",
+        "A cláusula de rescisão trata apenas do encerramento das tratativas comerciais, sem disciplinar efeitos jurídicos mais amplos do término do NDA.",
+        "Documento menciona tratamento de dados pessoais.",
+        "Documento contém cláusula de confidencialidade.",
+        "1 campo com confiança baixa (personal_data_details) — recomenda-se revisão manual."
+      ],
+      "summary": "Acordo de confidencialidade entre NovaLex Serviços Corporativos LTDA e InovaData Soluções Analíticas LTDA para troca de informações sobre potencial parceria comercial e tecnológica. O instrumento prevê sigilo sobre informações técnicas, comerciais e financeiras, com exceções usuais de confidencialidade. A vigência é de 24 meses a partir da assinatura. Não há multa pecuniária expressa."
+    },
+    {
+      "id": "avaliacao_contrato_consultoria_orbit",
+      "file_path": "sample_docs/avaliacao_expandida/contrato_consultoria_analytics_orbit.txt",
+      "passed": false,
+      "expected": {
+        "document_type": "contrato_prestacao_servicos",
+        "personal_data_mentions": false,
+        "has_penalty_clause": false,
+        "has_confidentiality_clause": true
+      },
+      "actual": {
+        "document_type": "contrato_prestacao_servicos",
+        "personal_data_mentions": true,
+        "has_penalty_clause": false,
+        "has_confidentiality_clause": true
+      },
+      "field_matches": {
+        "document_type": true,
+        "personal_data_mentions": false,
+        "has_penalty_clause": true,
+        "has_confidentiality_clause": true
+      },
+      "needs_review": true,
+      "alerts": [
+        "Não há multa contratual expressa para rescisão antecipada.",
+        "A confidencialidade abrange documentos internos, indicadores, bases analíticas e materiais estratégicos.",
+        "O documento menciona dados pessoais, mas sem prever tratamento como atividade central.",
+        "Documento menciona tratamento de dados pessoais.",
+        "Documento contém cláusula de confidencialidade.",
+        "1 campo com confiança baixa (termination_clause) — recomenda-se revisão manual."
+      ],
+      "summary": "Contrato de prestação de serviços de consultoria em analytics entre NovaLex Serviços Corporativos LTDA e Orbit Analytics Consultoria LTDA. O objeto é a estruturação de indicadores, desenho de dashboards e revisão da consolidação de dados. A vigência é de 6 meses, de 01/05/2026 a 31/10/2026. Há previsão de renovação por aditivo e rescisão com aviso prévio de 15 dias, sem multa."
+    },
+    {
+      "id": "avaliacao_contrato_flexassist",
+      "file_path": "sample_docs/avaliacao_expandida/contrato_servicos_administrativos_flexassist.txt",
+      "passed": true,
+      "expected": {
+        "document_type": "contrato_prestacao_servicos",
+        "personal_data_mentions": true,
+        "has_penalty_clause": true,
+        "has_confidentiality_clause": true
+      },
+      "actual": {
+        "document_type": "contrato_prestacao_servicos",
+        "personal_data_mentions": true,
+        "has_penalty_clause": true,
+        "has_confidentiality_clause": true
+      },
+      "field_matches": {
+        "document_type": true,
+        "personal_data_mentions": true,
+        "has_penalty_clause": true,
+        "has_confidentiality_clause": true
+      },
+      "needs_review": false,
+      "alerts": [
+        "Há acesso a dados cadastrais de colaboradores e fornecedores, com exigência de tratamento mínimo necessário.",
+        "Existe multa compensatória de 10% do valor médio mensal em caso de descumprimento contratual grave.",
+        "A renovação automática exige manifestação contrária com antecedência mínima de 30 dias.",
+        "Documento menciona tratamento de dados pessoais.",
+        "Documento contém cláusula de multa contratual.",
+        "Documento contém cláusula de confidencialidade."
+      ],
+      "summary": "Contrato de prestação de serviços administrativos entre NovaLex Serviços Corporativos LTDA e FlexAssist Apoio Administrativo LTDA. Prevê apoio administrativo, organização de documentos, controle de agendas, atualização cadastral e suporte interno. Vigência de 18 meses, com início em 10/03/2026 e término em 09/09/2027. Há renovação automática, rescisão com aviso prévio de 30 dias, multa por descumprimento grave e cláusula de confidencialidade."
+    },
+    {
+      "id": "avaliacao_aditivo_alphatech",
+      "file_path": "sample_docs/avaliacao_expandida/aditivo_contrato_alphatech_prazo_multa.pdf",
+      "passed": true,
+      "expected": {
+        "document_type": "aditivo_contratual",
+        "personal_data_mentions": true,
+        "has_penalty_clause": true,
+        "has_confidentiality_clause": true
+      },
+      "actual": {
+        "document_type": "aditivo_contratual",
+        "personal_data_mentions": true,
+        "has_penalty_clause": true,
+        "has_confidentiality_clause": true
+      },
+      "field_matches": {
+        "document_type": true,
+        "personal_data_mentions": true,
+        "has_penalty_clause": true,
+        "has_confidentiality_clause": true
+      },
+      "needs_review": true,
+      "alerts": [
+        "Há previsão de multa de 15% do saldo remanescente em caso de rescisão antecipada sem justa causa.",
+        "Documento menciona tratamento de dados pessoais.",
+        "Documento contém cláusula de multa contratual.",
+        "Documento contém cláusula de confidencialidade.",
+        "Não foi identificada vigência/prazo claro no documento.",
+        "3 campos com confiança baixa (object, personal_data_details, termination_clause) — recomenda-se revisão manual."
+      ],
+      "summary": "Aditivo contratual entre NovaLex Serviços Corporativos LTDA e AlphaTech Soluções em TI LTDA. O documento altera a vigência do contrato original e a cláusula de multa, mantendo as demais disposições inalteradas. Também reafirma a confidencialidade e as obrigações de proteção de dados."
+    },
+    {
+      "id": "avaliacao_politica_retencao",
+      "file_path": "sample_docs/avaliacao_expandida/politica_retencao_documental_novalex.pdf",
+      "passed": false,
+      "expected": {
+        "document_type": "politica_interna",
+        "personal_data_mentions": true,
+        "has_penalty_clause": false,
+        "has_confidentiality_clause": false
+      },
+      "actual": {
+        "document_type": "politica_interna",
+        "personal_data_mentions": true,
+        "has_penalty_clause": false,
+        "has_confidentiality_clause": true
+      },
+      "field_matches": {
+        "document_type": true,
+        "personal_data_mentions": true,
+        "has_penalty_clause": true,
+        "has_confidentiality_clause": false
+      },
+      "needs_review": false,
+      "alerts": [
+        "A política depende de prazos definidos por legislação aplicável, obrigações contratuais e necessidades operacionais, sem detalhamento objetivo no texto.",
+        "O descarte de documentos com dados pessoais exige controles adicionais, indicando risco de conformidade e segurança da informação se não houver cumprimento adequado.",
+        "Documento menciona tratamento de dados pessoais.",
+        "Documento contém cláusula de confidencialidade."
+      ],
+      "summary": "Política interna que define diretrizes para guarda, retenção, descarte e controle do ciclo de vida de documentos corporativos da NovaLex. Estabelece abrangência sobre diversas categorias documentais, regras de acesso restrito e cuidados adicionais para documentos com dados pessoais. Também atribui responsabilidades às áreas gestoras para atualização da tabela de temporalidade e cumprimento da política."
+    },
+    {
+      "id": "avaliacao_politica_seguranca",
+      "file_path": "sample_docs/avaliacao_expandida/politica_seguranca_informacao_novalex.pdf",
+      "passed": false,
+      "expected": {
+        "document_type": "politica_interna",
+        "personal_data_mentions": false,
+        "has_penalty_clause": false,
+        "has_confidentiality_clause": false
+      },
+      "actual": {
+        "document_type": "politica_interna",
+        "personal_data_mentions": false,
+        "has_penalty_clause": false,
+        "has_confidentiality_clause": true
+      },
+      "field_matches": {
+        "document_type": true,
+        "personal_data_mentions": true,
+        "has_penalty_clause": true,
+        "has_confidentiality_clause": false
+      },
+      "needs_review": true,
+      "alerts": [
+        "Descumprimento da política pode ensejar medidas administrativas internas.",
+        "Compartilhamento de senhas é proibido.",
+        "Incidentes de segurança devem ser reportados imediatamente.",
+        "Documento contém cláusula de confidencialidade.",
+        "1 trecho(s) de evidência citados pelo LLM não foram localizados no texto original do documento — recomenda-se revisão manual."
+      ],
+      "summary": "Política interna de segurança da informação da NovaLex Serviços Corporativos. Define princípios, responsabilidades e controles mínimos para proteção de informações, sistemas, credenciais e ativos digitais. Estabelece regras de acesso, uso aceitável, proteção de dados sensíveis e reporte de incidentes. Prevê medidas administrativas internas em caso de descumprimento."
+    },
+    {
+      "id": "fora_escopo_ata_reuniao",
+      "file_path": "sample_docs/fora_escopo/ata_reuniao_comercial_novalex.txt",
+      "passed": true,
+      "expected": {
+        "document_type": "fora_escopo",
+        "personal_data_mentions": false,
+        "has_penalty_clause": false,
+        "has_confidentiality_clause": false
+      },
+      "actual": {
+        "document_type": "fora_escopo",
+        "personal_data_mentions": false,
+        "has_penalty_clause": false,
+        "has_confidentiality_clause": false
+      },
+      "field_matches": {
+        "document_type": true,
+        "personal_data_mentions": true,
+        "has_penalty_clause": true,
+        "has_confidentiality_clause": true
+      },
+      "needs_review": false,
+      "alerts": [
+        "Documento fora do escopo do MVP atual."
+      ],
+      "summary": "Documento classificado como fora de escopo, pois se trata de uma ata de reunião comercial e não de contrato, NDA, política interna ou aditivo contratual."
+    },
+    {
+      "id": "fora_escopo_relatorio_indicadores",
+      "file_path": "sample_docs/fora_escopo/relatorio_indicadores_operacionais_q1.pdf",
+      "passed": true,
+      "expected": {
+        "document_type": "fora_escopo",
+        "personal_data_mentions": false,
+        "has_penalty_clause": false,
+        "has_confidentiality_clause": false
+      },
+      "actual": {
+        "document_type": "fora_escopo",
+        "personal_data_mentions": false,
+        "has_penalty_clause": false,
+        "has_confidentiality_clause": false
+      },
+      "field_matches": {
+        "document_type": true,
+        "personal_data_mentions": true,
+        "has_penalty_clause": true,
+        "has_confidentiality_clause": true
+      },
+      "needs_review": true,
+      "alerts": [
+        "Há indicação de que a padronização documental ainda demanda ações corretivas.",
+        "O volume de retrabalho administrativo permaneceu acima da meta em dois processos operacionais.",
+        "Documento fora do escopo do MVP atual.",
+        "1 campo com confiança baixa (object) — recomenda-se revisão manual."
+      ],
+      "summary": "Documento de caráter gerencial com indicadores operacionais do 1º trimestre de 2026. Não se trata de contrato, NDA, política interna ou aditivo contratual, portanto foi classificado como fora de escopo."
+    },
+    {
+      "id": "real_contrato_pf_ditec_2026",
+      "file_path": "sample_docs/base_publica_ampliada/contrato_pf_ditec_2026.pdf",
+      "passed": true,
+      "expected": {
+        "document_type": "contrato_prestacao_servicos"
+      },
+      "actual": {
+        "document_type": "contrato_prestacao_servicos"
+      },
+      "field_matches": {
+        "document_type": true
+      },
+      "needs_review": true
+    },
+    {
+      "id": "real_fora_escopo_extrato_dou_pf_acre",
+      "file_path": "sample_docs/base_publica_ampliada/contrato_pf_acre_2025.pdf",
+      "passed": true,
+      "expected": {
+        "document_type": "fora_escopo"
+      },
+      "actual": {
+        "document_type": "fora_escopo"
+      },
+      "field_matches": {
+        "document_type": true
+      },
+      "needs_review": true
+    },
+    {
+      "id": "real_contrato_pf_saopaulo_2023",
+      "file_path": "sample_docs/base_publica_ampliada/contrato_pf_saopaulo_2023.pdf",
+      "passed": true,
+      "expected": {
+        "document_type": "contrato_prestacao_servicos"
+      },
+      "actual": {
+        "document_type": "contrato_prestacao_servicos"
+      },
+      "field_matches": {
+        "document_type": true
+      },
+      "needs_review": true
+    },
+    {
+      "id": "real_contrato_pf_pernambuco_2026",
+      "file_path": "sample_docs/base_publica_ampliada/contrato_pf_pernambuco_2026.pdf",
+      "passed": true,
+      "expected": {
+        "document_type": "contrato_prestacao_servicos"
+      },
+      "actual": {
+        "document_type": "contrato_prestacao_servicos"
+      },
+      "field_matches": {
+        "document_type": true
+      },
+      "needs_review": true
+    },
+    {
+      "id": "real_contrato_pf_ditec_sei_2025",
+      "file_path": "sample_docs/base_publica_ampliada/contrato_pf_ditec_sei_2025.pdf",
+      "passed": true,
+      "expected": {
+        "document_type": "contrato_prestacao_servicos"
+      },
+      "actual": {
+        "document_type": "contrato_prestacao_servicos"
+      },
+      "field_matches": {
+        "document_type": true
+      },
+      "needs_review": true
+    },
+    {
+      "id": "real_contrato_pf_riodejaneiro_2023",
+      "file_path": "sample_docs/base_publica_ampliada/contrato_pf_riodejaneiro_2023.pdf",
+      "passed": true,
+      "expected": {
+        "document_type": "contrato_prestacao_servicos"
+      },
+      "actual": {
+        "document_type": "contrato_prestacao_servicos"
+      },
+      "field_matches": {
+        "document_type": true
+      },
+      "needs_review": true
+    },
+    {
+      "id": "real_aditivo_pf_ceara_2026",
+      "file_path": "sample_docs/base_publica_ampliada/contrato_pf_ceara_2026.pdf",
+      "passed": true,
+      "expected": {
+        "document_type": "aditivo_contratual"
+      },
+      "actual": {
+        "document_type": "aditivo_contratual"
+      },
+      "field_matches": {
+        "document_type": true
+      },
+      "needs_review": true
+    },
+    {
+      "id": "real_contrato_mj_isolacustic",
+      "file_path": "sample_docs/base_publica_ampliada/contrato_mj_pregao2018.pdf",
+      "passed": true,
+      "expected": {
+        "document_type": "contrato_prestacao_servicos"
+      },
+      "actual": {
+        "document_type": "contrato_prestacao_servicos"
+      },
+      "field_matches": {
+        "document_type": true
+      },
+      "needs_review": true
+    },
+    {
+      "id": "real_aditivo_mec_05_2025",
+      "file_path": "sample_docs/base_publica_ampliada/aditivo_mec_05_2025.pdf",
+      "passed": true,
+      "expected": {
+        "document_type": "aditivo_contratual"
+      },
+      "actual": {
+        "document_type": "aditivo_contratual"
+      },
+      "field_matches": {
+        "document_type": true
+      },
+      "needs_review": true
+    },
+    {
+      "id": "real_aditivo_niteroi_2025",
+      "file_path": "sample_docs/base_publica_ampliada/aditivo_niteroi_001_2025.pdf",
+      "passed": true,
+      "expected": {
+        "document_type": "aditivo_contratual"
+      },
+      "actual": {
+        "document_type": "aditivo_contratual"
+      },
+      "field_matches": {
+        "document_type": true
+      },
+      "needs_review": true
+    },
+    {
+      "id": "real_aditivo_pf_amazonas",
+      "file_path": "sample_docs/base_publica_ampliada/aditivo_pf_amazonas_3o.pdf",
+      "passed": true,
+      "expected": {
+        "document_type": "aditivo_contratual"
+      },
+      "actual": {
+        "document_type": "aditivo_contratual"
+      },
+      "field_matches": {
+        "document_type": true
+      },
+      "needs_review": true
+    },
+    {
+      "id": "real_aditivo_pf_sergipe_1",
+      "file_path": "sample_docs/base_publica_ampliada/aditivo_pf_sergipe_1o_2020.pdf",
+      "passed": true,
+      "expected": {
+        "document_type": "aditivo_contratual"
+      },
+      "actual": {
+        "document_type": "aditivo_contratual"
+      },
+      "field_matches": {
+        "document_type": true
+      },
+      "needs_review": true
+    },
+    {
+      "id": "real_aditivo_pf_sergipe_2",
+      "file_path": "sample_docs/base_publica_ampliada/aditivo_pf_sergipe_2o_2020.pdf",
+      "passed": true,
+      "expected": {
+        "document_type": "aditivo_contratual"
+      },
+      "actual": {
+        "document_type": "aditivo_contratual"
+      },
+      "field_matches": {
+        "document_type": true
+      },
+      "needs_review": true
+    },
+    {
+      "id": "real_politica_bn_posin",
+      "file_path": "sample_docs/base_publica_ampliada/politica_bn_posin_2022.pdf",
+      "passed": true,
+      "expected": {
+        "document_type": "politica_interna"
+      },
+      "actual": {
+        "document_type": "politica_interna"
+      },
+      "field_matches": {
+        "document_type": true
+      },
+      "needs_review": true
+    },
+    {
+      "id": "real_politica_ciasc",
+      "file_path": "sample_docs/base_publica_ampliada/politica_ciasc_seguranca_informacao.pdf",
+      "passed": true,
+      "expected": {
+        "document_type": "politica_interna"
+      },
+      "actual": {
+        "document_type": "politica_interna"
+      },
+      "field_matches": {
+        "document_type": true
+      },
+      "needs_review": true
+    },
+    {
+      "id": "real_politica_coderp",
+      "file_path": "sample_docs/base_publica_ampliada/politica_coderp_seguranca_informacao.pdf",
+      "passed": true,
+      "expected": {
+        "document_type": "politica_interna"
+      },
+      "actual": {
+        "document_type": "politica_interna"
+      },
+      "field_matches": {
+        "document_type": true
+      },
+      "needs_review": true
+    },
+    {
+      "id": "real_politica_suape",
+      "file_path": "sample_docs/base_publica_ampliada/politica_suape_seguranca_informacao.pdf",
+      "passed": true,
+      "expected": {
+        "document_type": "politica_interna"
+      },
+      "actual": {
+        "document_type": "politica_interna"
+      },
+      "field_matches": {
+        "document_type": true
+      },
+      "needs_review": true
+    },
+    {
+      "id": "real_politica_bnb_compliance",
+      "file_path": "sample_docs/base_publica_ampliada/politica_bnb_compliance.pdf",
+      "passed": true,
+      "expected": {
+        "document_type": "politica_interna"
+      },
+      "actual": {
+        "document_type": "politica_interna"
+      },
+      "field_matches": {
+        "document_type": true
+      },
+      "needs_review": true
+    },
+    {
+      "id": "real_politica_iti_integridade",
+      "file_path": "sample_docs/base_publica_ampliada/politica_iti_integridade.pdf",
+      "passed": true,
+      "expected": {
+        "document_type": "politica_interna"
+      },
+      "actual": {
+        "document_type": "politica_interna"
+      },
+      "field_matches": {
+        "document_type": true
+      },
+      "needs_review": true
+    },
+    {
+      "id": "real_fora_escopo_ata_franciscobeltrao",
+      "file_path": "sample_docs/base_publica_ampliada/ata_franciscobeltrao_concidade.pdf",
+      "passed": true,
+      "expected": {
+        "document_type": "fora_escopo"
+      },
+      "actual": {
+        "document_type": "fora_escopo"
+      },
+      "field_matches": {
+        "document_type": true
+      },
+      "needs_review": true
+    },
+    {
+      "id": "real_fora_escopo_ata_ribeiraopreto",
+      "file_path": "sample_docs/base_publica_ampliada/ata_ribeiraopreto_combea.pdf",
+      "passed": true,
+      "expected": {
+        "document_type": "fora_escopo"
+      },
+      "actual": {
+        "document_type": "fora_escopo"
+      },
+      "field_matches": {
+        "document_type": true
+      },
+      "needs_review": true
+    },
+    {
+      "id": "real_fora_escopo_ata_uberaba",
+      "file_path": "sample_docs/base_publica_ampliada/ata_uberaba_conselho.pdf",
+      "passed": true,
+      "expected": {
+        "document_type": "fora_escopo"
+      },
+      "actual": {
+        "document_type": "fora_escopo"
+      },
+      "field_matches": {
+        "document_type": true
+      },
+      "needs_review": true
+    },
+    {
+      "id": "real_fora_escopo_edital_jati",
+      "file_path": "sample_docs/base_publica_ampliada/edital_jati_ce.pdf",
+      "passed": true,
+      "expected": {
+        "document_type": "fora_escopo"
+      },
+      "actual": {
+        "document_type": "fora_escopo"
+      },
+      "field_matches": {
+        "document_type": true
+      },
+      "needs_review": true
+    },
+    {
+      "id": "real_fora_escopo_edital_codata",
+      "file_path": "sample_docs/base_publica_ampliada/edital_codata_pb.pdf",
+      "passed": false,
+      "expected": {
+        "document_type": "fora_escopo"
+      },
+      "actual": {
+        "document_type": "contrato_prestacao_servicos"
+      },
+      "field_matches": {
+        "document_type": false
+      },
+      "needs_review": true
+    }
+  ]
+}
