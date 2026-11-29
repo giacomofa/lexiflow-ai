@@ -659,7 +659,7 @@ Relatório: `eval/results/report_20261129_164203.json`.
 - `has_confidentiality_clause`: **80%** (8/10)
 
 Os três últimos campos são medidos **apenas nos 10 documentos sintéticos**.
-Em relação à rodada de 27/09/2026 (mesmo prompt e mesmo código de análise),
+Em relação à rodada de 27/09/2026 (mesmo prompt e mesma lógica de extração),
 33 dos 34 casos produziram exatamente os mesmos valores avaliados; a única
 diferença foi `personal_data_mentions` em um relatório fora do escopo (antes
 vazio, agora `false`).
