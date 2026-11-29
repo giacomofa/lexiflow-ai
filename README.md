@@ -64,30 +64,32 @@ Nesses casos, o documento é salvo no histórico, mas a funcionalidade de pergun
 
 ## Principais funcionalidades
 
-### 1. Processamento de documentos
-- upload de arquivos PDF e TXT
-- extração de texto
-- pré-processamento do conteúdo
+### 1. Acesso e visão da carteira
+- login com perfis **basic** e **admin** e sessão persistente
+- **Visão geral**: total de documentos, ativos, vencendo em 90 dias, vencidos,
+  distribuição por tipo e lista do que vence em breve
 
-### 2. Análise com IA
-- classificação documental
-- geração de resumo executivo
-- extração estruturada de campos relevantes
-- identificação de alertas
+### 2. Processamento e análise com IA
+- upload de arquivos PDF e TXT, extração e pré-processamento do texto
+- classificação documental, resumo executivo e extração de campos com saída
+  validada por schema
+- alertas determinísticos, calculados em Python a partir dos campos extraídos
+- relatório executivo em PDF
 
-### 3. Persistência e histórico
-- armazenamento dos documentos processados em SQLite
-- visualização posterior de resumo, texto e análise estruturada
+### 3. Conferência do que a IA respondeu
+- verificação de que os trechos citados existem no texto original
+- selo de confiança por campo extraído
+- segundo classificador, por palavras-chave, para apontar divergências
+- sinalização de **revisão pendente** quando algo não bate
 
-### 4. Recuperação semântica e consulta
-- indexação vetorial com Chroma
-- recuperação de trechos relevantes
-- perguntas e respostas com base em contexto recuperado
+### 4. Consulta
+- perguntas diretas sobre campos já extraídos (multa, vigência, partes etc.)
+- perguntas abertas por RAG, com indexação vetorial no Chroma
+- evidências exibidas junto da resposta
 
-### 5. Tratamento de documentos fora do escopo
-- classificação como `fora_escopo`
-- exibição de aviso na interface
-- bloqueio da funcionalidade de perguntas
+### 5. Proteção e controle
+- texto e análise cifrados em repouso e exclusão permanente de documentos
+- documentos `fora_escopo` recebem aviso e têm as perguntas bloqueadas
 
 ---
 
@@ -95,14 +97,14 @@ Nesses casos, o documento é salvo no histórico, mas a funcionalidade de pergun
 
 O fluxo principal da solução é:
 
-1. upload do documento
-2. extração do texto
-3. pré-processamento
-4. análise com LLM
-5. complementação por regras de negócio
-6. persistência em banco local
-7. indexação vetorial
-8. consulta posterior com RAG
+1. login (`services/auth_service.py`)
+2. upload, extração e pré-processamento do texto
+3. análise com LLM, com saída obrigatoriamente no schema Pydantic
+4. conferência em Python: classificação por palavras-chave, evidências
+   localizadas no texto, confiança por campo e alertas
+5. persistência em SQLite, com texto e análise cifrados
+6. indexação vetorial no Chroma
+7. visão geral da carteira, consulta (campos extraídos ou RAG) e relatório PDF
 
 A arquitetura combina:
 
@@ -110,6 +112,7 @@ A arquitetura combina:
 - **SQLite** para persistência estruturada
 - **Chroma** para indexação vetorial e recuperação semântica
 - **OpenAI API** para classificação, resumo, extração e respostas geradas por LLM
+- **GitHub Actions** para rodar os testes a cada envio
 
 ---
 
@@ -150,9 +153,12 @@ lexiflow-ai/
 ├── data/
 ├── sample_docs/
 ├── tests/                     # suíte de testes unitários
-├── eval/                      # gabarito estruturado + harness de avaliação fim a fim
-│   ├── gabarito.json
+├── eval/                      # avaliação automatizada com a API real
+│   ├── gabarito.json            # classificação e campos (34 documentos)
 │   ├── run_eval.py
+│   ├── qa_gabarito.json         # perguntas e respostas (37 perguntas)
+│   ├── run_qa_eval.py
+│   ├── download_base_publica.py # baixa e confere os documentos públicos
 │   └── results/
 ├── requirements.txt
 ├── README.md
@@ -456,11 +462,17 @@ nas perguntas e respostas.
 
 ## Perguntas e respostas
 
-A funcionalidade de consulta utiliza uma abordagem híbrida com:
+A funcionalidade de consulta utiliza uma abordagem híbrida
+(`services/query_service.py`):
 
-- recuperação semântica por Chroma
-- geração de resposta por LLM
-- apoio do `full_analysis` para perguntas mais objetivas
+- se a pergunta contém uma palavra-chave de um campo já extraído (multa,
+  confidencialidade, sigilo, rescisão, vigência, partes, dados pessoais), a
+  resposta é montada a partir do `full_analysis`, sem nova chamada ao modelo
+- nos demais casos, o Chroma recupera 3 trechos do documento e o LLM responde
+  apenas com base neles, declarando quando não encontra a informação
+
+O roteamento por palavra-chave erra em perguntas ambíguas — ver
+"Limitações do MVP".
 
 Exemplos de perguntas suportadas:
 
@@ -511,16 +523,28 @@ sample_docs/
 ├── avaliacao_expandida/     # documentos fictícios inéditos (checagem pós-calibração)
 ├── fora_escopo/             # documentos fictícios fora do escopo do MVP
 └── base_publica_ampliada/   # 24 documentos REAIS de portais de transparência
-                             # (nunca vistos durante o ajuste do sistema — ver
-                             # eval/gabarito.json, campo "basis": "real_publico",
-                             # com a fonte de cada um em "source")
+                             # (nunca usados para ajustar o prompt; os PDFs
+                             # não são versionados)
 ```
+
+Os documentos reais **não fazem parte do repositório**: alguns trazem CPF e
+endereço de pessoas físicas, e um repositório público não deve republicar
+esses dados. O gabarito guarda a origem e o SHA-256 de cada arquivo, e a base
+é reconstruída com:
+
+```bash
+python -m eval.download_base_publica
+```
+
+Alguns portais podem recusar o download automatizado; nesse caso o próprio
+script indica a página de origem para baixar pelo navegador (ver
+`sample_docs/base_publica_ampliada/LEIA-ME.md`).
 
 ---
 
 ## Avaliação da solução
 
-A solução foi validada em três frentes:
+A solução é avaliada sobre as bases abaixo:
 
 ### 1. Base de calibração
 Dois documentos iniciais usados para:
@@ -542,10 +566,10 @@ Dois documentos fora do escopo utilizados para validar:
 - bloqueio da funcionalidade de perguntas
 
 ### 4. Base pública ampliada (held-out real)
-24 documentos reais de portais de transparência do governo brasileiro,
-nunca vistos durante o desenvolvimento do prompt — ver detalhes na seção
-"Avaliação automatizada fim a fim" abaixo. É a base que sustenta a alegação
-de generalização, em vez de apenas regressão sobre casos já conhecidos.
+24 documentos reais de portais públicos brasileiros, não usados para ajustar
+o prompt — ver detalhes na seção "Avaliação automatizada fim a fim" abaixo.
+É a base que sustenta a alegação de generalização da **classificação**, em vez
+de apenas regressão sobre casos já conhecidos.
 
 ---
 
@@ -565,6 +589,12 @@ módulos determinísticos (não dependem de chamada à API):
 - filtro de propriedade por usuário no storage (`services/storage_service.py`)
 - geração do relatório em PDF (`services/report_service.py`)
 - tradução de erros técnicos em mensagens amigáveis (`services/error_messages.py`)
+- criptografia em repouso (`services/encryption_service.py`)
+- delimitação do conteúdo de terceiros no prompt (`services/llm_service.py`)
+- reindexação no Chroma sem chunks órfãos (`rag/vector_store.py`)
+- corretor da avaliação de perguntas e respostas e downloader da base pública
+- privacidade do repositório: os PDFs públicos e números de CPF não podem
+  voltar a ser versionados
 
 Para rodar:
 
@@ -604,23 +634,35 @@ Um ponto levantado na avaliação do case: medir a acurácia de um sistema nos
 resultado — é uma forma de overfitting do prompt ao conjunto de teste, não
 uma prova de generalização. Os documentos `sintetico_novalex` foram, em
 parte, usados durante a calibração original do prompt; os 24 documentos
-`real_publico` nunca foram vistos durante nenhum ajuste do sistema, servindo
-como um conjunto genuinamente *held-out*. É essa segunda base que sustenta a
-alegação de generalização — a primeira serve principalmente como regressão
-(o sistema continua se comportando como esperado nos casos que já conhece).
+`real_publico` não foram usados para ajustar o prompt, servindo como um
+conjunto *held-out*. É essa segunda base que sustenta a alegação de
+generalização — e só para o tipo documental, o único campo com gabarito nela.
+A primeira serve principalmente como regressão (o sistema continua se
+comportando como esperado nos casos que já conhece).
+
+O gabarito nunca entra no prompt: ele é usado apenas depois da resposta, para
+conferi-la.
 
 Observação importante: a base `real_publico` **não inclui NDA**. Por
 definição, um acordo de confidencialidade é um documento privado — não
 existe um acervo público de NDAs reais para amostrar. Esse tipo continua
 validado apenas pelos exemplos sintéticos.
 
-### Resultado mais recente (34 casos, `eval/results/report_20260927_115513.json`)
+### Resultado mais recente (34 casos, 29/11/2026)
 
-- **29/34 casos aprovados (85,3%)**
+Relatório: `eval/results/report_20261129_164203.json`.
+
+- **30/34 casos aprovados (88,2%)**
 - `document_type`: **97,1%** (33/34)
-- `has_penalty_clause`: **100%**
-- `has_confidentiality_clause`: **80%**
-- `personal_data_mentions`: **80%**
+- `has_penalty_clause`: **100%** (10/10)
+- `personal_data_mentions`: **90%** (9/10)
+- `has_confidentiality_clause`: **80%** (8/10)
+
+Os três últimos campos são medidos **apenas nos 10 documentos sintéticos**.
+Em relação à rodada de 27/09/2026 (mesmo prompt e mesmo código de análise),
+33 dos 34 casos produziram exatamente os mesmos valores avaliados; a única
+diferença foi `personal_data_mentions` em um relatório fora do escopo (antes
+vazio, agora `false`).
 
 Ao montar o lote de documentos reais, o próprio processo de avaliação expôs
 **dois erros no gabarito** (não no classificador): dois arquivos da Polícia
@@ -643,9 +685,10 @@ são casos genuinamente de fronteira (ex.: uma política de segurança que
 fala em "credenciais" e "acesso restrito" pode ou não ser lida como uma
 cláusula de confidencialidade, dependendo de quão literal for a leitura),
 não um bug de parsing ou de prompt. Os relatórios anteriores
-(`eval/results/report_20260926_153128.json`, com 10 casos, e
+(`eval/results/report_20260926_153128.json`, com 10 casos,
 `report_20260927_101914.json`, com 34 casos antes da migração para
-structured outputs) ficam versionados para comparação histórica.
+structured outputs, e `report_20260927_115513.json`) ficam versionados para
+comparação histórica.
 
 O harness `eval/run_eval.py` roda a pipeline real (incluindo chamadas à API
 da OpenAI) sobre cada documento do gabarito, compara o resultado obtido com
@@ -654,12 +697,53 @@ o esperado e grava um relatório versionável em `eval/results/`.
 Para rodar (requer `OPENAI_API_KEY` configurada, pois faz chamadas reais):
 
 ```bash
+python -m eval.download_base_publica   # uma vez, para obter os PDFs públicos
 python -m eval.run_eval
 ```
 
+Casos sem o arquivo no disco ficam fora da rodada, com aviso, e são listados
+no relatório. Para os documentos reais, o relatório não grava o texto livre
+gerado pelo modelo (resumo e alertas), que poderia repetir dados pessoais.
+
 Campos em texto livre (resumo, datas, obrigações) continuam exigindo leitura
-humana do relatório gerado — o harness automatiza a checagem dos campos
-objetivos, não substitui totalmente a revisão qualitativa.
+humana — o harness automatiza a checagem dos campos objetivos, não substitui
+totalmente a revisão qualitativa.
+
+## Avaliação de perguntas e respostas
+
+`eval/run_qa_eval.py` faz o mesmo caminho do app (análise, indexação em um
+Chroma temporário e pergunta) para **37 perguntas** sobre os 8 documentos
+sintéticos dentro do escopo, definidas em `eval/qa_gabarito.json`. O gabarito
+e o corretor foram commitados antes da primeira execução. A correção é
+determinística (fatos que a resposta precisa conter, ou a declaração de que a
+informação não foi identificada), sem um LLM julgando outro.
+
+```bash
+python -m eval.run_qa_eval
+```
+
+Resultado de 29/11/2026 (`eval/results/qa_report_20261129_163615.json`):
+**31/37 (83,8%)**.
+
+| Categoria | Acertos | O que mede |
+|---|---|---|
+| campo | 13/13 | pergunta direta sobre um campo extraído |
+| trecho | 9/11 | resposta está no texto do documento |
+| ausente | 8/8 | informação não está no documento |
+| ambígua | 1/5 | palavra-chave de um assunto, pergunta sobre outro |
+
+As seis falhas têm duas causas identificadas:
+
+- **Roteamento por palavra-chave (4).** "As partes podem encerrar o contrato
+  antes do prazo?" contém "partes" e devolve a lista das partes.
+- **Busca semântica (2).** A resposta estava no documento, mas o trecho ficou
+  em 5º e 8º lugar na busca, fora dos 3 enviados ao modelo, que declarou não
+  ter identificado a informação. O modelo de embeddings padrão do Chroma é
+  treinado principalmente em inglês, a causa provável.
+
+Limite desta avaliação: usa apenas documentos sintéticos, e a correção por
+termos não detecta uma resposta que traga o fato certo junto de algo
+inventado — por isso o relatório guarda cada resposta completa.
 
 ## Confiança por campo extraído
 
@@ -722,7 +806,7 @@ segundo agente antes de virar correção). Encontrado e corrigido:
 - **Mensagem de erro genérica vazando exceção crua**: o fallback de
   `describe_error` interpolava a exceção técnica direto na tela, contrariando
   o propósito do próprio módulo. Agora o detalhe vai para o log do servidor,
-  e a tela mostra uma mensagem genérica seria.
+  e a tela mostra uma mensagem genérica e segura.
 - **Rótulos de tipo documental divergentes**: a UI mostrava "NDA" e o PDF
   mostrava "NDA (acordo de confidencialidade)" para o mesmo documento, porque
   os dois mapas eram mantidos independentemente. Unificados em
@@ -735,8 +819,16 @@ segundo agente antes de virar correção). Encontrado e corrigido:
 
 ## Limitações do MVP
 
-Esta versão do projeto não contempla:
+Falhas conhecidas, medidas pela avaliação de perguntas e respostas:
 
+- o roteamento por palavra-chave responde errado a perguntas ambíguas
+- a busca semântica, com o modelo de embeddings padrão, pode não trazer o
+  trecho certo em português
+
+Esta versão do projeto também não contempla:
+
+- persistência garantida no app publicado (o banco é local ao servidor)
+- troca ou recuperação de senha
 - OCR avançado para documentos escaneados
 - integração com sistemas corporativos externos
 - comparação automática entre versões documentais
@@ -753,9 +845,12 @@ O projeto foi intencionalmente delimitado para manter foco, clareza e profundida
 
 Possíveis evoluções futuras incluem:
 
+- rotear perguntas pela intenção, e não por palavra-chave
+- trocar a busca por um modelo de embeddings multilíngue e medir o ganho com
+  `eval/run_qa_eval.py`
+- criar gabarito de campos para os documentos reais, com um segundo revisor
 - ampliar a cobertura para novos tipos documentais
-- melhorar a avaliação automática
-- evoluir a autenticação (recuperação de senha, expiração de sessão, múltiplos admins com auditoria)
+- evoluir a autenticação (troca e recuperação de senha, auditoria)
 - comparar versões de documentos
 - incorporar OCR
 - expandir mecanismos de governança e auditoria
@@ -782,8 +877,22 @@ Para publicar o app:
 2. conecte o repositório ao Streamlit Community Cloud
 3. configure o arquivo de entrada:
    - `app/streamlit_app.py`
-4. adicione a variável `OPENAI_API_KEY` nos **Secrets**
+4. adicione em **Secrets** (formato TOML):
+
+   ```toml
+   OPENAI_API_KEY = "sua_chave_aqui"
+   LEXIFLOW_DEFAULT_ADMIN_PASSWORD = "uma_senha_forte"
+   LEXIFLOW_ENCRYPTION_KEY = "chave_fernet"
+   ```
+
+   A chave de criptografia é gerada com
+   `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`.
 5. faça o deploy
+
+A senha do administrador só é aplicada quando o banco é criado pela primeira
+vez. O disco do Streamlit Community Cloud não é garantido entre reinícios:
+documentos processados podem desaparecer, e para uso real o banco precisa
+sair do disco local.
 
 ---
 
